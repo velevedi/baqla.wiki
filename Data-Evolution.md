@@ -4,7 +4,7 @@ Each instance of a running application will have it's own Log assigned. It is po
 
 Let's look at example below:
 <p align="center">
-<img src="https://github.com/velevedi/baqla-dev/wiki/images/log1.jpg" align="center"/>
+<img src="https://github.com/velevedi/baqla/wiki/images/log1.jpg" align="center"/>
 </p>
 This example assumes we have calculation nodes: A, B, C, D, E, F, G. Number indicates the task run within the same calculation invocation. As you can see task A has been called 5 times; B, C, D tasks have been called 2 times; E, F, G tasks have been called once only. 
 <br/>
@@ -78,14 +78,14 @@ See _LatestValuesForTasksFilter_ and _TaskIdFilter_ (in baqla-simple module) as 
 #### Copy Data
 Copying data from one Log to another is simple and straightforward. One needs to provide Filter interface implementation to select what exactly needs be copied into the new Log.
 <p align="center">
-<img src="https://github.com/velevedi/baqla-dev/wiki/images/log2.jpg" align="center"/>
+<img src="https://github.com/velevedi/baqla/wiki/images/log2.jpg" align="center"/>
 </p>
 As you can see from the example below Filter selects subset of data and copies it to the new location. Data copying can be done at any stage of the calculation on both sides (source log and destination log). 
 
 #### Forking
 Another important operation is forking of Logs. During this operation Baqla generates new Log object and copies only the latest versions of service calls results.
 <p align="center">
-<img src="https://github.com/velevedi/baqla-dev/wiki/images/log3.jpg" align="center"/>
+<img src="https://github.com/velevedi/baqla/wiki/images/log3.jpg" align="center"/>
 </p>
 From this example you can see that new Log does not have anyh previous state and the only entries available are for the latest service calls results.
 <br/>
@@ -96,7 +96,7 @@ Software part of the application does not have any state (except probably in mem
 
 For example: Let's look at application release process over the time
 <p align="center">
-<img src="https://github.com/velevedi/baqla-dev/wiki/images/log4.jpg" align="center"/>
+<img src="https://github.com/velevedi/baqla/wiki/images/log4.jpg" align="center"/>
 </p>
 
 `+` Initially version 1.0.0 was released and was working for a period of time.

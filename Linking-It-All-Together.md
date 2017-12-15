@@ -33,7 +33,7 @@ Let's look closely at the example above.
 What is the application then? The application is just a configuration file which tells how to calculate. Configuration could be deployed without stopping existing applications. Application configuration becomes deployable artefact which could be tracked over the time to see what has changed.
 
 <p align="center">
-<img src="https://github.com/velevedi/baqla-dev/wiki/images/linking1.jpg" align="center"/>
+<img src="https://github.com/velevedi/baqla/wiki/images/linking1.jpg" align="center"/>
 </p>
 
 Services could developed and deployed at the time when they are ready. Registry holds references of services at run time.  Log stores data. Linking it all together produces a platform where the applications could be dynamically configured, deployed and run.
