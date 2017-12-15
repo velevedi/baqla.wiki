@@ -109,7 +109,7 @@ For example: Let's look at application release process over the time
 <br/>
 `+` Once they were happy with version 2.0.0 previous version of application has been stopped. 
 <br/>
-`+` Over the time new requirements were implemented and new version 2.1.0 went to ptroduction.
+`+` Over the time new requirements were implemented and new version 2.1.0 went to production.
 <br/>
 
 Fork operation provides a way to save latest versions of the service calls results. It also persists the link between parent and child logs. If a Log has been forked from one of the logs `parent()` method will return id of the Log serverd as a source for this one.
