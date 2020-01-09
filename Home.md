@@ -1,9 +1,7 @@
-Software as well as data changes all the time. It is a constant process. New business requirements require
-adjusting the existing applications. Over the time we can get a system which is completely different to the original idea.
+We live in a contstantly evolving world. Software is not an exemption, it changes all the time to satisfy new business requirements. 
+There are many ways to achieve software evolution and Baqla is one of them.
 
-Baqla is a micro services orchestration framework that allows simultaneous evolution of the data as well as software.
-
-The framework is built with developers in mind. Any part of it could be changed.
+Baqla is a software evolution framework that allows simultaneous expansion of the software and the data it manages.
 
 ### Data Evolution
 
