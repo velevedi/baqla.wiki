@@ -14,8 +14,7 @@ No deletion is allowed. Entry is an immutable piece of data that can not be chan
 wrapper on top of the data that needs be stored in the Log. 
 
 The Log structure stores the data as it appears in the system. We just put one Entry on top of another which allows
-us to see what exactly happened to the data. We can also copy Log's data to another Log using Filter object or
-fork the Log, in this case all data from the source Log will be copied into the newly forked Log object.
+us to see what exactly happened to the data. We can also copy Log's data to another Log using fork operation on the Log, in this case all data from the source Log will be copied into the newly forked Log object.
 
 That's it. If one needs to store data he just uses Log object to do that. All complexity on a way the Log stores
 the data is hidden behind the actual implementation.
