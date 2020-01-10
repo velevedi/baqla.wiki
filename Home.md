@@ -22,7 +22,7 @@ Using this model we can easily evolve the data side of a software system without
 We can even have several forks of the same source Log storing data at the same time. We can run different versions
 of the same application on a forked Logs and compare results afterwards.
 
-Log data structure allows rerunning of a program starting from any moment (Entry) in the past.
+Log data structure allows rerunning of a program starting from any moment in the past.
 
 
 ### Software Evolution
