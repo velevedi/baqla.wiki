@@ -38,7 +38,7 @@ Baqla models an application as a set of micro services (called Tasks) grouped to
 Each micro service that is part of the application needs to implement [Task](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Task.java) interface.
 
 Baqla combines services together by linking them into a Directed Acyclic Graph (DAG). Each node of that graph is
-a calculation Task. Graph keeps references between Tasks to define input parameters for a Task. A Task can use data from other tasks and can source calculation output to the upstream Tasks.
+a calculation Task. Graph keeps references between Tasks to define input parameters for a Task. A Task can use data from other tasks and can source calculation result to the upstream Tasks.
 
 All Tasks required by an application form a Flow. Flow object is a complete definition of what this application
 should run. Repository keeps all ready to run services available for calculation. It is also responsible for building
