@@ -8,7 +8,7 @@ Baqla is a software evolution framework that allows simultaneous expansion of th
 Baqla employs a model that is based on the idea of putting the data into the heart of a system. Not the software but
 the data itself is the value of an application. Data is recognised as a key to a software system.
 
-Baqla models data as a Log which consists of multiple sequential Entries. Log is a data structure that allows adding
+Baqla models data as a Log which consists of multiple sequential Entries. [Log](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Log.java) is a data structure that allows adding
 new Entries only.
 No deletion is allowed. Entry is an immutable piece of data that can not be changed once created. Log entry is a
 wrapper on top of the data that needs be stored in the Log. 
