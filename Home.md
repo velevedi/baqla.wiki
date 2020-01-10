@@ -27,8 +27,12 @@ Log data structure allows rerunning of a program starting from any moment in the
 
 ### Software Evolution
 
-The realities we are facing are: we can't store software modules implementation, software changes very often,
-software can fail, software can generate incorrect data, we need to roll back to a working system fast.
+The realities we are facing are: 
+* we can't store software modules implementation
+* software changes very often,
+* software can fail
+* software can generate incorrect data
+* we need to roll back to a working system fast
 
 Baqla models an application as a set of micro services grouped together to achieve a result (the Unix style).
 Each micro service that is part of the application needs to implement Service interface.
