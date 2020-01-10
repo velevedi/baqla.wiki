@@ -34,7 +34,7 @@ The realities we are facing are:
 * software can generate incorrect data
 * we need to roll back to a working system fast
 
-Baqla models an application as a set of micro services grouped together to achieve a result (the Unix style).
+Baqla models an application as a set of micro services (called [Tasks](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Task.java)) grouped together to achieve a result (the Unix style).
 Each micro service that is part of the application needs to implement Service interface.
 
 Baqla combines services together via linking them into a Directed Acyclic Graph (DAG). Each node of that graph is
