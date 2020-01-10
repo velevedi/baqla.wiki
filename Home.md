@@ -14,16 +14,15 @@ No deletion is allowed. Entry is an immutable piece of data that can not be chan
 wrapper on top of the data that needs be stored in the Log. 
 
 The Log structure stores the data as it appears in the system. We just put one Entry on top of another which allows
-us to see what exactly happened to the data. We can also copy Log's data to another Log using fork operation on the Log, in this case all data from the source Log will be copied into the newly forked Log object.
+us to see what exactly happened to the data. We can also copy Log's data to another Log using fork operation, in this case all the data from the source Log will be copied into the newly forked Log object.
 
-That's it. If one needs to store data he just uses Log object to do that. All complexity on a way the Log stores
-the data is hidden behind the actual implementation.
+That's it. If one needs to store data he just uses [Log](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Log.java) object to do that. All complexity of data persistence is hidden behind the actual implementation of the Log interface.
 
-Using this model we can easily evolve the data side of a software system without worrying about losing the data.
+Using this model we can easily evolve the data side of a software system without worrying about losing any data.
 We can even have several forks of the same source Log storing data at the same time. We can run different versions
 of the same application on a forked Logs and compare results afterwards.
 
-Log data structure also allows rerunning a program starting from any moment (Entry) in the past.
+Log data structure allows rerunning of a program starting from any moment (Entry) in the past.
 
 
 ### Software Evolution
