@@ -10,7 +10,7 @@ the data itself is the value of an application. Data is recognised as a key to a
 
 Baqla models data as a Log which consists of multiple sequential Entries. [Log](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Log.java) is a data structure that allows adding
 new Entries only.
-No deletion is allowed. Entry is an immutable piece of data that can not be changed once created. Log entry is a
+No deletion is allowed. [Entry](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Log.java#L109-L140) is an immutable piece of data that can not be changed once created. Log entry is a
 wrapper on top of the data that needs be stored in the Log. 
 
 The Log structure stores the data as it appears in the system. We just put one Entry on top of another which allows
