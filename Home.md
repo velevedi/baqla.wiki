@@ -43,8 +43,7 @@ a calculation Task. [Graph](https://github.com/velevedi/baqla/blob/master/baqla/
 All Tasks required by an application form a Graph which defines a complete definition of what this application
 should run.
 
-Executor runs Flow with data stored to Log object. Each new invocation of the Flow object results in a new Log created.
+[Executor](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Executor.java) runs Grapg on the data stored in the Log object.
 
-With the model above we can have application configuration (Flow object) as a releasable artifact. The configuration
-itself (XML, JSON, etc.) defines the way the application should process the data.
+With the model above we can have application configuration (Graph object) released as a deployable artifact. An implementation of the Graph interface provides a way to serialize configuration into (XML, JSON, etc.).
 
