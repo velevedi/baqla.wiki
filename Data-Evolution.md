@@ -1,4 +1,4 @@
-Log structure is used to provide data evolution semantics to the systems that use Baqla. Log is an abstraction on a ever groving data store for an application. An application can contain many service calls. Each service call provides calculation result that is stored in the Log along with the service name that generated it in the form of Entry object. Log stores all intermediate results, no exceptions*.
+Log structure is used to provide data evolution semantics to the systems that uses Baqla. Log is an abstraction on a ever groving data store for an application. An application can contain many service calls. Each service call provides calculation result that is stored in the Log along with the service name that generated it in the form of Entry object. Log stores all intermediate results, no exceptions*.
 
 Each instance of a running application will have it's own Log assigned. It is possible to have the same task running several times within a single calculation. In this case Log will pile new entries on top of the old ones. 
 
