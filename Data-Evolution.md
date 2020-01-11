@@ -115,8 +115,6 @@ For example: Let's look at application release process over the time
 Fork operation provides a way to save latest versions of the service calls results. It also persists the link between parent and child logs. If a Log has been forked from one of the logs `parent()` method will return id of the Log serverd as a source for this one.
 <br/>
 <br/>
-<br/>
-<br/>
 
 #### Remarks
-`*` Log is just an interface which can be implemented in a way that is specific for the application that uses it. See _HashMapLog_ implementation (in baqla-simple module) as an example of an alternative implementation.
+`*` Log is just an interface which can be implemented in a way that is specific for the application that uses it. 
