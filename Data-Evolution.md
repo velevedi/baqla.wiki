@@ -35,6 +35,8 @@ public interface Log<I extends Comparable<? super I>, V>
 
     Log<I, V> fork();
 
+    Log<I, V> fork(Predicate<Entry<I, V>> filter);
+
     Iterator<Entry<I, V>> iterator();
 
     void add(String source, V value);
