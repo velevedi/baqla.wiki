@@ -111,7 +111,7 @@ anotherLog.addAll(entries);
  
 
 #### Forking
-Another important operation is forking of Logs. During this operation Baqla generates new Log object and copies only the latest versions of service calls results.
+Another important operation is forking of Logs. During this operation Baqla generates new Log object and copies entries to the newly created Log.
 <p align="center">
 <img src="https://github.com/velevedi/baqla/wiki/images/log3.jpg" align="center"/>
 </p>
