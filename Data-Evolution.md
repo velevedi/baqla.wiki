@@ -9,6 +9,8 @@ Let's look at example below:
 <img src="https://github.com/velevedi/baqla/wiki/images/log1.jpg" align="center"/>
 </p>
 This example assumes we have tasks to run: A, B, C, D, E, F, G. Number indicates the task run within the same calculation invocation. As you can see task A has been called 5 times; B, C, D tasks have been called 2 times; E, F, G tasks have been called once only. 
+
+Every time a task runs it will search required values by looking back from the top of the log.
 <br/>
 <br/>
 Let's say I want to check EURUSD exchange rate every minute and recalculate my report using new values. In this case we will not remove any old entries with exchange rates we requested before, we will just put new entry into the log.
