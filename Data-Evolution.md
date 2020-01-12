@@ -40,6 +40,8 @@ public interface Log<I extends Comparable<? super I>, V>
     Iterator<Entry<I, V>> iterator();
 
     void add(String source, V value);
+
+    void addAll(Collection<Entry<I, V>> entries);
 }
 ```
 Main methods of the Log interface.
@@ -98,11 +100,13 @@ As you can see from the example below predicate selects subset of data and copie
 ```java
 Log<Integer, String> log = . . .
 
-Set<String> latestNodes = log.stream()
-        .sorted(reverseOrder())
-        .filter(new MyFilter<>())
-        .map(Log.Entry::source)
-        .collect(Collectors.toSet());
+Set<Log.Entry<Integer, String>> entries = log.stream()
+    .filter(new MyFilter<>())
+    .collect(Collectors.toSet());
+
+Log<Integer, String> anotherLog = . . .
+anotherLog.addAll(entries);
+
 ```
  
 
