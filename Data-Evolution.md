@@ -50,17 +50,15 @@ A Log can be forked into a new Log. In this case _parent()_ method will return a
 
 Entry is an immutable piece of data that Log stores
 ```java
-public interface Entry {
+interface Entry<I extends Comparable<? super I>, V> 
+        extends Comparable<Entry<I, V>> {
 
-    long id();
+    String source();
 
-    Map<String, Object> meta();
+    I index();
 
-    String taskId();
+    V value();
 
-    Object payload();
-
-    Set<String> inputIds();
 }                                                      
 ```
 Payload object of the Entry is taken as is. No parseing is done on it. Baqla simply passes that object tpo the upstream tasks for calculations. In case of complex search operations meta information is available. `taskId` method returns the indentifier of the task that generated that payload object. `inputIds` are identifiers of the tasks that have ben used for calculating payload.
