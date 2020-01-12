@@ -69,15 +69,24 @@ Value object of the Entry is a result of a Task calculation. It is taken as is w
 It is important to understand that the value might not be the actual data but a reference to the data. 
 
 #### Find Data
-To find the data in the Log one needs to implement Filter interface.
+To find the data in the Log one needs to use a class that implements Predicate<Log.Entry<I, V>> interface.
 ```java
-public interface Filter extends Predicate<Entry> {
-    boolean complete();
-}
+Set<Log.Entry<I, V>> arguments = log.stream()
+        .filter(new MyFilter<>())
+        .collect(Collectors.toSet());
 ```
-It is basically a wrapper on top of Java's java.util.function.Predicate interface. `test` method implementation of this interface will have to evaluate entries in the Log. Search is a statefull operation. When filter wants to stop Log scanning it can return true from `complete` method. Log potentially can have many entries and having ability to stop Log scanning increases performance. 
+Log supports Java Stream API.
 
-See _LatestValuesForTasksFilter_ and _TaskIdFilter_ (in baqla-simple module) as examples of statefull and stateless searches. 
+Here is another example on how to sort, filter and map entries
+```java
+Set<String> latestNodes = log.stream()
+        .sorted(reverseOrder())
+        .filter(new OneValuePerSource<>())
+        .map(Log.Entry::source)
+        .collect(Collectors.toSet());
+```
+
+
 
 #### Copy Data
 Copying data from one Log to another is simple and straightforward. One needs to provide Filter interface implementation to select what exactly needs be copied into the new Log.
