@@ -93,7 +93,13 @@ Copying data from one Log to another is simple and straightforward. One needs to
 <p align="center">
 <img src="https://github.com/velevedi/baqla/wiki/images/log2.jpg" align="center"/>
 </p>
-As you can see from the example below Filter selects subset of data and copies it to the new location. Data copying can be done at any stage of the calculation on both sides (source log and destination log). 
+As you can see from the example below predicate selects subset of data and copies it to the new location. Data copying can be done at any stage of the calculation.
+```java
+Log<Integer, String> log = ...
+
+Log<Integer, String> forked = log.fork(new MyFilter());
+```
+ 
 
 #### Forking
 Another important operation is forking of Logs. During this operation Baqla generates new Log object and copies only the latest versions of service calls results.
