@@ -95,7 +95,15 @@ Copying data from one Log to another is simple and straightforward. One needs to
 </p>
 As you can see from the example below predicate selects subset of data and copies it to the new location. Data copying can be done at any stage of the calculation.
 
+```java
+Log<Integer, String> log = . . .
 
+Set<String> latestNodes = log.stream()
+        .sorted(reverseOrder())
+        .filter(new MyFilter<>())
+        .map(Log.Entry::source)
+        .collect(Collectors.toSet());
+```
  
 
 #### Forking
