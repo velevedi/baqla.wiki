@@ -124,7 +124,7 @@ Log<Integer, String> forked = log.fork(new OneValuePerSource<>());
 
 
 #### Data Versioning
-Up until now we were working mainly with the data that is stored inside the Log. Now let's look at the Log from "a high altitude". It should be clear that Log provides incremental updates to the data managed by an application. We can also look at the Log object as a unit of information as well. Using forking we can provide data backup/restore points for a release process. 
+Up until now we were working mainly with the data that is stored inside the Log. Now let's look at the Log from "a high altitude". It should be clear that the Log data structure provides incremental updates to the data managed by an application. We can also look at the entire Log object as a unit of information as well. Using forking we can provide data backup/restore points for a release process. 
 
 For example: Let's look at application release process over the time
 <p align="center">
