@@ -13,7 +13,7 @@ This example assumes we have tasks to run: A, B, C, D, E, F, G. Number indicates
 Every time a task runs it will search required values by looking back from the top of the log down.
 <br/>
 <br/>
-Let's say I want to check EURUSD exchange rate every minute and recalculate my report using the new values. In this case we will not remove any previously requested values*_aa_, we will simply put new entry into the log and rerun calculation on the log.
+Let's say I want to check EURUSD exchange rate every minute and recalculate my report using the new values. In this case we will not remove any previously requested values*, we will simply put new entry into the log and rerun calculation on the log.
 <br/>
 <br/>
 
