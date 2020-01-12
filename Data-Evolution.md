@@ -20,9 +20,8 @@ Let's say I want to check EURUSD exchange rate every minute and recalculate my r
 * Log represents a data structure that is constantly **growing** with data population going **upstream**.
 * When we will perform **search** operations to find arguments for the tasks we will be searching **downstream** as we want to find newly available entries first.
 
-Each Log has unique UUID assigned to it that never changes. This id can serve as identifier of the application instance. 
-To find data for a particular calculation invocation we just need to provide Log id. 
-Log entry has id as well which is unique within the Log object. So, using these two identifiers we can easily locate each and every service calculation result and we can replicate the whole calculation by navigating through the Log. 
+Each Log has unique UUID assigned to it that never changes. New instance of the Log results in new UUID generated. It's up to implementor to decide how to perform calculations, either use the same Log instance multiple times or generate new Log every time appllication runs.
+Log entry has id as well which is used to define the order within the Log object. So, using Log id and Entry id we can easily locate Task invocation result and we can replicate the whole calculation by navigating through the Log. 
 <br/>
 <br/>
 
