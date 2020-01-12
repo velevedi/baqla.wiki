@@ -115,7 +115,7 @@ Another important operation is forking of Logs. During this operation Baqla gene
 <p align="center">
 <img src="https://github.com/velevedi/baqla/wiki/images/log3.jpg" align="center"/>
 </p>
-From this example you can see that new Log does not have anyh previous state and the only entries available are for the latest service calls results.
+From this example you can see that new Log does not have any previous state and the only entries available are for the latest service calls results. This can be achieved by using a version of the fork method which accepts _Predicate<Log.Entry<I,V>>_
 <br/>
 <br/>
 
