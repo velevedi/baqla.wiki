@@ -26,24 +26,19 @@ Log entry has id as well which is used to define the order within the Log object
 <br/>
 
 ```java
-public interface Log {
+public interface Log<I extends Comparable<? super I>, V> extends Iterable<Entry<I, V>>, Closeable {
 
     UUID id();
 
     UUID parent();
 
-    long nextEntryId();
+    Log<I, V> fork();
 
-    boolean add(Entry entry);
+    Iterator<Entry<I, V>> iterator();
 
-    List<Entry> find(Filter filter);
+    void add(String source, V value);
 
-    void copyTo(Log toLog, Filter filter);
-
-    Log fork();
-
-    int size();
-}
+    Spliterator<Entry<I, V>> spliterator();
 ```
 
 Entry is an immutable piece of data that Log stores
