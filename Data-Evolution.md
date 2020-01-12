@@ -2,6 +2,8 @@ Log data structure is being used to provide data evolution semantics to a system
 
 Each instance of a running application will have it's own Log instance assigned. After the calculation has been finished it's possible to see all intermediate steps that resulted in the final value. It's possible to stop calculation at any time and restart it later. All data will be preserved within the Log. 
 
+It's possible to run a task multiple times. The latest result will be used to progress further up the calculation graph.
+
 Let's look at example below:
 <p align="center">
 <img src="https://github.com/velevedi/baqla/wiki/images/log1.jpg" align="center"/>
