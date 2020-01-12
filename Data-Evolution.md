@@ -116,6 +116,10 @@ Another important operation is forking of Logs. During this operation Baqla gene
 <img src="https://github.com/velevedi/baqla/wiki/images/log3.jpg" align="center"/>
 </p>
 From this example you can see that new Log does not have any previous state and the only entries available are for the latest service calls results. This can be achieved by using a version of the fork method which accepts predicate.
+```java
+Log<Integer, String> log = . . .
+Log<Integer, String> forked = log.fork(new OneValuePerSource<>());
+```
 <br/>
 <br/>
 
