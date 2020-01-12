@@ -18,7 +18,7 @@ Let's say I want to check EURUSD exchange rate every minute and recalculate my r
 <br/>
 
 * Log represents a data structure that is constantly **growing** with data population going **upstream**.
-* When we will perform **search** operations to find arguments for the tasks we need to run we will be searching **downstream** as we want to find newly available entries first.
+* When we will perform **search** operations to find arguments for the tasks we will be searching **downstream** as we want to find newly available entries first.
 
 Each Log has unique UUID assigned to it that never changes. This id can serve as identifier of the application instance. 
 To find data for a particular calculation invocation we just need to provide Log id. 
