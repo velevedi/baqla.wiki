@@ -61,11 +61,12 @@ interface Entry<I extends Comparable<? super I>, V>
 
 }                                                      
 ```
-Payload object of the Entry is taken as is. No parseing is done on it. Baqla simply passes that object tpo the upstream tasks for calculations. In case of complex search operations meta information is available. `taskId` method returns the indentifier of the task that generated that payload object. `inputIds` are identifiers of the tasks that have ben used for calculating payload.
+Main methods of the Log interface.
 
-It is possible to built a calculation graph just by navigating infomration available in the Entry objects.
 
-One needs to understand that payload might not be the actual data but a reference to the data. The only requirement for this model  is one to one association between id and the data it references. See _FileLog_ example (in baqla-simple module) for a file based Log implementation.
+Value object of the Entry is a result of a Task calculation. It is taken as is without any modifications. Baqla passes value object to the upstream tasks as input parameters. Each Task has id assigned to it and the `source` method returns that identifier. 
+
+It is important to understand that the value might not be the actual data but a reference to the data. 
 
 #### Find Data
 To find the data in the Log one needs to implement Filter interface.
