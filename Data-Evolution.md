@@ -94,11 +94,8 @@ Copying data from one Log to another is simple and straightforward. One needs to
 <img src="https://github.com/velevedi/baqla/wiki/images/log2.jpg" align="center"/>
 </p>
 As you can see from the example below predicate selects subset of data and copies it to the new location. Data copying can be done at any stage of the calculation.
-```java
-Log<Integer, String> log = ...
 
-Log<Integer, String> forked = log.fork(new MyFilter());
-```
+
  
 
 #### Forking
