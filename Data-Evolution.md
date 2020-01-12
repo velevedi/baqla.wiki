@@ -81,7 +81,7 @@ Here is another example on how to sort, filter and map entries
 ```java
 Set<String> latestNodes = log.stream()
         .sorted(reverseOrder())
-        .filter(new OneValuePerSource<>())
+        .filter(new MyFilter<>())
         .map(Log.Entry::source)
         .collect(Collectors.toSet());
 ```
