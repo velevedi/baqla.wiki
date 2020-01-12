@@ -69,7 +69,7 @@ Value object of the Entry is a result of a Task calculation. It is taken as is w
 It is important to understand that the value might not be the actual data but a reference to the data. 
 
 #### Find Data
-To find the data in the Log one needs to use a class that implements Predicate<Log.Entry<I, V>> interface.
+To find the data in the Log one needs to use a class that implements _Predicate<Log.Entry<I,V>>_ interface.
 ```java
 Set<Log.Entry<I, V>> arguments = log.stream()
         .filter(new MyFilter<>())
@@ -89,7 +89,7 @@ Set<String> latestNodes = log.stream()
 
 
 #### Copy Data
-Copying data from one Log to another is simple and straightforward. One needs to provide Filter interface implementation to select what exactly needs be copied into the new Log.
+Copying data from one Log to another is simple and straightforward. One needs to provide _Predicate<Log.Entry<I,V>>_ interface implementation to select what exactly needs be copied into the new Log.
 <p align="center">
 <img src="https://github.com/velevedi/baqla/wiki/images/log2.jpg" align="center"/>
 </p>
