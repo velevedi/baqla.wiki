@@ -15,15 +15,20 @@ public interface Task<V> {
     <I extends Comparable<? super I>> V callOn(Set<Log.Entry<I, V>> entries);
 }
 ```
-Each Task has an identifier that uniquely identifies it. Task invocation is performed by Executor on a data extracted from the Log object.
+Each Task has an identifier that uniquely identifies it. Task invocation is performed by [Executor](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Executor.java) on a data extracted from the Log object.
 
-Context is a way to pass in all dependencies into the service. It has information inherited from the environment where the service is working as well as arguments that the service will be using to perform the calculation.
 ```java
 public interface Executor {
 
     <I extends Comparable<? super I>, V> void submit(Graph<V> graph, Log<I, V> log);
 }
 ```
+Executor is the entity that links two worlds (software and data) together. Graph represents a the overall goal of the application a user wants to run and the Log represents the data part.
+
+Graph links Tasks in a hierarchical way denoting which Task's result serves as input for the upstream Task.
+
+
+
 
 Result contains payload (the actual result of the calculation) as well as meta intomation about payload object. Meta information is a Map that will be stored in the Log and could be used later.
 Service, Context and Result interfaces make it easy to write unit tests.
