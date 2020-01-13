@@ -29,7 +29,7 @@ Log data structure allows rerunning of a program starting from any moment in the
 
 The realities we are facing are: 
 * we can't store software modules implementation
-* software changes very often,
+* software changes very often
 * software can fail
 * software can generate incorrect data
 * we need to roll back to a working system fast
