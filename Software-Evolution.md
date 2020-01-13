@@ -32,9 +32,7 @@ If a Task can not run or fails with exception Executor stop progressiong the cal
 It is absolutely safe to stop calculation process at any time. There are no consequences. It is possible to restart calculation from the failing point. All required data has been stored in the Log object and storing new value in a Log becomes a save point for the calculation process
 
 ### Evolving software 
-Multiple versions of services can coexist in the running application. Registry takes care of generating calculation Flow correctly. New versions of the services can be deployed at any time and runtime availability of new services is up to the implementation of the Registry interface.
-
-At the same time multiple Flow objects can coesist at run time as they do not share anything. The data a Flow is going to manipulate is residing in the Log.
+Multiple versions of Graphs can coexist in the running application. The state is persisted in the Log and new versions of the Tasks can be deployed at any time making it easy to evolve software.
 
 The actual Task interface implementation defines how exactly the service will be called.
 
