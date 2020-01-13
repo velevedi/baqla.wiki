@@ -23,44 +23,12 @@ public interface Executor {
     <I extends Comparable<? super I>, V> void submit(Graph<V> graph, Log<I, V> log);
 }
 ```
-Executor is the entity that links two worlds (software and data) together. Graph represents a the overall goal of the application a user wants to run and the Log represents the data part.
+Executor is the entity that links two worlds (software and data) together. [Graph](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Graph.java) represents the overall goal of the application a user wants to run and the [Log](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Log.java) represents the data part.
 
-Graph links Tasks in a hierarchical way denoting which Task's result serves as input for the upstream Task.
+Graph links tasks in a hierarchical way denoting which Task's result serves as input for the upstream Task. A Task does not have any state and can be upgraded at any time along with the Graph whoch hold the business knowledge on what the application does.
 
+If a Task can not run or fails with exception Executor stop progressiong the calculation until all required data is available. It's always possible to mask the failing Task by manually inserting a value with the failing task id. This becomes important when dealing with issues in production until bugfixed version becomes available. 
 
-
-
-Result contains payload (the actual result of the calculation) as well as meta intomation about payload object. Meta information is a Map that will be stored in the Log and could be used later.
-Service, Context and Result interfaces make it easy to write unit tests.
-
-There might be hundreds or thousands of available services deployed into the system. All those services should be registered in the Registry.
-```java
-ublic interface Registry {
-
-    Registry register(String name, Service service);
-
-    Flow resolve(byte[] configuration);
-}
-```
-Registry is responsible for generating Flow object that is actual configuration of the calculation task that should be performed on the incoming data. 
-Flow is a graph of Task objects. 
-```java
-public interface Task {
-
-    String name();
-
-    Set<Task> input();
-
-    Set<Task> output();
-
-    boolean isSource();
-
-    boolean isDestination();
-
-    void callOn(Log log);
-}
-```
-Each Task is a wrapper on top of a Service. Each Task "knows" where to get information from and where to send results of the calculation to. If a task does not have any inputs then it serves as one of the sources of the information for the calculation defined by the Flow object. If a task does not have any output tasks configured it serves as a final node of the graph where the final results of the calculation could be taken from. It is possible to get multiple calculation results out of the application. 
 
 If one data for one of the configured inputs is not awailable calculation stops and will not progress until the data will be available in the Log.
 
