@@ -29,23 +29,7 @@ Graph links tasks in a hierarchical way denoting which Task's result serves as i
 
 If a Task can not run or fails with exception Executor stop progressiong the calculation until all required data is available. It's always possible to mask the failing Task by manually inserting a value with the failing task id. This becomes important when dealing with issues in production until bugfixed version becomes available. 
 
-
-If one data for one of the configured inputs is not awailable calculation stops and will not progress until the data will be available in the Log.
-
-Executor is an entity that merges abstract definition of the calculation (Flow object) and data persistence layer (Log object) to perform calculation.
-```java
-public interface Executor {
-
-    Future submit(Flow flow, Log log);
-
-    Future resubmit(Flow flow, Log log);
-}
-```
-There are 2 similar methods that perform calculation with different semantics. 
-+ submit will perform calculation from the sources (from nodes that generate initial data)
-+ resubmit will try to find required data in the existing Log first and will start calculation when it was stopped
-
-Calculation could be stopped at any time. There are no consequences. It is possible to restart calculation from any point in time. All required data has been stored in the Log object. 
+It is absolutely safe to stop calculation process at any time. There are no consequences. It is possible to restart calculation from the failing point. All required data has been stored in the Log object and storing new value in a Log becomes a save point for the calculation process
 
 ### Evolving software 
 Multiple versions of services can coexist in the running application. Registry takes care of generating calculation Flow correctly. New versions of the services can be deployed at any time and runtime availability of new services is up to the implementation of the Registry interface.
