@@ -1,38 +1,30 @@
 #### Assumptions on building applications using Baqla:
-+ Application could be split into multiple services
++ Application could be split into multiple services (called [Task](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Task.java))
 + Each service is stateless software module (state is persisted in the Log structure)
 + Services can agree the format of the data they are willing to process
 + Services could be linked to each other in a graph without cycles
 + The same service can participate in multiple applications and can be called multiple times by different modules
-+ Software deployment is out of scope of Baqla functionality. The only requirement is visibility of the services via Registry interface
++ Software deployment is out of scope of Baqla functionality. The only requirement is visibility of the services at runtime
 
-Service is a unit of work that will be performed on the data available in the Log. This interface is a convenient way to integrate existing software into the framework. 
+A Task is a unit of work that will be performed on the data available in the Log. This interface is a convenient way to integrate existing software into the framework. 
 ```java
-public interface Service extends Function<Context, Result> {
-    @Override
-    Result apply(Context context);    
+public interface Task<V> {
+
+    String id();
+
+    <I extends Comparable<? super I>> V callOn(Set<Log.Entry<I, V>> entries);
 }
 ```
+Each Task has an identifier that uniquely identifies it. Task invocation is performed by Executor on a data extracted from the Log object.
+
 Context is a way to pass in all dependencies into the service. It has information inherited from the environment where the service is working as well as arguments that the service will be using to perform the calculation.
 ```java
-public interface Context {
+public interface Executor {
 
-    Map<String, Object> environment();
-
-    Map<String, Object> arguments();
-
-    Object lookup(String name);
+    <I extends Comparable<? super I>, V> void submit(Graph<V> graph, Log<I, V> log);
 }
 ```
-Result object will be returned once Service performs calculation on the data available in the Context.
-```java
-public interface Result {
 
-    Object payload();
-
-    Map<String, Object> meta();
-}
-```
 Result contains payload (the actual result of the calculation) as well as meta intomation about payload object. Meta information is a Map that will be stored in the Log and could be used later.
 Service, Context and Result interfaces make it easy to write unit tests.
 
