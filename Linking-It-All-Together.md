@@ -1,5 +1,5 @@
 All applications built using Baqla will look similar. Let's have a look at the very simple application that performs
-`y = a + b`. It demonstrates ideas Baqla employs to perform calculations. Example below is available at baqla-simple module.
+`y = a + b`. It demonstrates ideas Baqla employs to perform calculations. 
 ```java
 1.  Registry registry = new PojoRegistry().
 2.                register("a", new Constant(2L)).
