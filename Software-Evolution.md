@@ -34,8 +34,9 @@ It is absolutely safe to stop calculation process at any time. There are no cons
 ### Evolving software 
 Multiple versions of Graphs can coexist in the running application. The state is persisted in the Log and new versions of the Tasks can be deployed at any time making it easy to evolve software.
 
-The actual Task interface implementation defines how exactly the service will be called.
+The actual Task interface implementation defines what actions will be performed on the data stored in the Log.
 
-Baqla has split services, runtime and configuration in to a separate artefacts allowing to influence the way system behaves at run time. It also allows obtaining multiple outcomes of a single application. 
-An application then becomes just a configuration that should be transformed into a Flow object by Registry. We simply do not have application as such. It is just a configuration that could be changed at any time and dynamically deployed into a running system. Baqla allows building fully reconfigurable application.
+Baqla splits tasks that will be performed on the data, tasks coordination and data allowing independent life cycles for all three parts of the appliocation.
+
+One byproduct of using Baqla is the ability to have multiple results calculated for the data.
  
