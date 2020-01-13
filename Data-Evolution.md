@@ -66,7 +66,7 @@ interface Entry<I extends Comparable<? super I>, V>
 Main methods of the Log interface.
 
 
-Value object of the Entry is a result of a Task calculation. It is taken as is without any modifications. Baqla passes value object to the upstream tasks as input parameters. Each Task has id assigned to it and the `source` method returns that identifier. 
+Value object of the Entry is a result of a Task calculation. It is taken as is without any modifications. Baqla passes value object to the upstream tasks as input parameters. Each Task has id assigned to it and the _source()_ method returns that identifier. 
 
 It is important to understand that the value might not be the actual data but a reference to the data. 
 
