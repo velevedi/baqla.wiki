@@ -4,7 +4,7 @@ All applications built using Baqla will look similar. Let's have a look at the v
 1.        Sum sum = new Sum("sum");
 2.        Graph<Integer> graph = GraphBuilder.<Integer>directedGraph("doc test")
 3.                .connect(new Constant("5", 5), sum)
-4                .connect(new Constant("3", 3), sum)
+4.                .connect(new Constant("3", 3), sum)
 5.                .build();
 6.
 7.        Log<Integer, Integer> log = new ListLog<>(new ArrayList<>());
