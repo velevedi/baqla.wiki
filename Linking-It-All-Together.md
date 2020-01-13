@@ -1,26 +1,23 @@
 All applications built using Baqla will look similar. Let's have a look at the very simple application that performs
 `y = a + b`. It demonstrates ideas Baqla employs to perform calculations. 
 ```java
-1.  Registry registry = new PojoRegistry().
-2.                register("a", new Constant(2L)).
-3.                register("b", new Constant(3L)).
-4.                register("sum", new Sum());
-5.
-6.  Flow flow = registry.resolve(
-7.    Files.readAllBytes(new ClassloaderResourceLocator().locate("simple-formula-flow.json"))
-8.  );
-9.
-10. Executor executor = new SequentialExecutor();
+1.        Sum sum = new Sum("sum");
+2.        Graph<Integer> graph = GraphBuilder.<Integer>directedGraph("doc test")
+3.                .connect(new Constant("5", 5), sum)
+4                .connect(new Constant("3", 3), sum)
+5.                .build();
+6.
+7.        Log<Integer, Integer> log = new ListLog<>(new ArrayList<>());
+8.
+9.        executor.submit(graph, log);
+10.       executor.submit(graph, log);
 11.
-12. Log log = new ArrayLog(1000);
+12.       List<Log.Entry<Integer, Integer>> result = extractCalculationResults(graph, log);
 13.
-14. executor.submit(flow, log).get();
-15.
-16. Set<String> resultTasks = flow.destinations().stream().
-17.                map(Task::name).
-18.                collect(toSet());
-19.
-20. List<Entry> results = log.find(new LatestValuesForTasksFilter(resultTasks));
+14.       assertThat(result.size(), is(1));
+15.       assertThat(result.get(0).source(), is("sum"));
+16.       assertThat(result.get(0).value(), is(8));
+
 ```
 Let's look closely at the example above.
 + _Lines 1-4_ show Registry generation. Using registry we build services we are going to work in our application. In more complex applications Registry with available services could be injected into an application.
