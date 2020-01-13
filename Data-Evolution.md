@@ -47,7 +47,7 @@ public interface Log<I extends Comparable<? super I>, V>
 Main methods of the Log interface.
 
 
-A Log can be forked into a new Log. In this case _parent()_ method will return an UUID of a parent Log it has been generated from. Forking is a way to establish data evolution. As soon as we know that a new version of a Task will be released 
+A Log can be forked into a new Log. In this case _parent()_ method will return an UUID of a parent Log it has been generated from. Forking is a way to establish data evolution. As soon as we know that a new version of a Task will be released we can fork Log to preserve previous data structures stored in the Log to establish easy roll back.
 
 
 Entry is an immutable piece of data that Log stores
