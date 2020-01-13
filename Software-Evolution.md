@@ -1,10 +1,10 @@
 #### Assumptions on building applications using Baqla:
-+ Application could be split into multiple services.
-+ Each service is stateless software module (state is persisted in the Log structure).
-+ Services can agree the format of the data they are willing to process.
-+ Services could be linked to each other in a graph without cycles.
-+ The same service can participate in multiple applications and can be called multiple times by different modules.
-+ Software deployment is out of scope of Baqla functionality. The only requirement is visibility of the services via Registry interface. 
++ Application could be split into multiple services
++ Each service is stateless software module (state is persisted in the Log structure)
++ Services can agree the format of the data they are willing to process
++ Services could be linked to each other in a graph without cycles
++ The same service can participate in multiple applications and can be called multiple times by different modules
++ Software deployment is out of scope of Baqla functionality. The only requirement is visibility of the services via Registry interface
 
 Service is a unit of work that will be performed on the data available in the Log. This interface is a convenient way to integrate existing software into the framework. 
 ```java
