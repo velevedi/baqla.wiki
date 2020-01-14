@@ -1,22 +1,22 @@
 All applications built using Baqla will look similar. Let's have a look at the very simple application that performs
 `y = a + b`. It demonstrates ideas Baqla employs to perform calculations. 
 ```java
-1.        Sum sum = new Sum("sum");
-2.        Graph<Integer> graph = GraphBuilder.<Integer>directedGraph("doc test")
+1.   Sum sum = new Sum("sum");
+2.   Graph<Integer> graph = GraphBuilder.<Integer>directedGraph("doc test")
 3.                .connect(new Constant("id1", 5), sum)
 4.                .connect(new Constant("id2", 3), sum)
 5.                .build();
 6.
-7.        Log<Integer, Integer> log = new ListLog<>(new ArrayList<>());
+7.   Log<Integer, Integer> log = new ListLog<>(new ArrayList<>());
 8.
-9.        executor.submit(graph, log);
-10.       executor.submit(graph, log);
+9.   executor.submit(graph, log);
+10.  executor.submit(graph, log);
 11.
-12.       List<Log.Entry<Integer, Integer>> result = GraphUtils.extractResults(graph, log);
+12.  List<Log.Entry<Integer, Integer>> result = GraphUtils.extractResults(graph, log);
 21.
-22.       assertThat(result.size(), is(1));
-23.       assertThat(result.get(0).source(), is("sum"));
-24.       assertThat(result.get(0).value(), is(8));
+22.  assertThat(result.size(), is(1));
+23.  assertThat(result.get(0).source(), is("sum"));
+24.  assertThat(result.get(0).value(), is(8));
 
 ```
 Let's look closely at the example above.
