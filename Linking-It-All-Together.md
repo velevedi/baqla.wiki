@@ -12,15 +12,7 @@ All applications built using Baqla will look similar. Let's have a look at the v
 9.        executor.submit(graph, log);
 10.       executor.submit(graph, log);
 11.
-12.       Set<String> finalTasksNames = graph.finalTasks().stream()
-13.                .map(Task::id)
-14.                .collect(Collectors.toSet());
-15.
-16.       List<Log.Entry<Integer, Integer>> result = log.stream()
-17.                .sorted(reverseOrder())
-18.                .filter(e -> finalTasksNames.contains(e.source()))
-19.                .filter(new OneValuePerSource<>())
-20.                .collect(Collectors.toList());
+12.       List<Log.Entry<Integer, Integer>> result = GraphUtils.extractResults(graph, log);
 21.
 22.       assertThat(result.size(), is(1));
 23.       assertThat(result.get(0).source(), is("sum"));
