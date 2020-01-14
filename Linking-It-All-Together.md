@@ -13,10 +13,10 @@ All applications built using Baqla will look similar. Let's have a look at the v
 10.  executor.submit(graph, log);
 11.
 12.  List<Log.Entry<Integer, Integer>> result = GraphUtils.extractResults(graph, log);
-21.
-22.  assertThat(result.size(), is(1));
-23.  assertThat(result.get(0).source(), is("sum"));
-24.  assertThat(result.get(0).value(), is(8));
+13.
+14.  assertThat(result.size(), is(1));
+15.  assertThat(result.get(0).source(), is("sum"));
+16.  assertThat(result.get(0).value(), is(8));
 
 ```
 Let's look closely at the example above.
