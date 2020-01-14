@@ -25,6 +25,22 @@ public interface Executor {
 ```
 Executor is the entity that links two worlds (software and data) together. [Graph](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Graph.java) represents the overall goal of the application a user wants to run and the [Log](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Log.java) represents the data part.
 
+```java
+public interface Graph<V> {
+
+    String name();
+
+    Set<Task<V>> nextTasks(Set<String> taskIds);
+
+    Set<Task<V>> previousTasks(Set<String> taskIds);
+
+    Set<Task<V>> initialTasks();
+
+    Set<Task<V>> finalTasks();
+}
+
+```
+
 Graph links tasks in a hierarchical way denoting which Task's result serves as input for the upstream Task. A Task does not have any state and can be upgraded at any time along with the Graph whoch hold the business knowledge on what the application does.
 
 If a Task can not run or fails with exception Executor stop progressiong the calculation until all required data is available. It's always possible to mask the failing Task by manually inserting a value with the failing task id. This becomes important when dealing with issues in production until bugfixed version becomes available. 
