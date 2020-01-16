@@ -54,7 +54,6 @@ Multiple versions of Graphs can coexist in the running application. The state is
 
 The actual Task interface implementation defines what actions will be performed on the data stored in the Log.
 
-Baqla splits tasks that will be performed on the data, tasks coordination and data allowing independent life cycles for all three parts of the appliocation.
-
-One byproduct of using Baqla is the ability to have multiple results calculated for the data.
+Baqla splits application into tasks allowing decoupling. It coordinates tasks to achieve a final goal(s).
+One byproduct of using Baqla is the ability to have multiple calculation results in one invocation.
  
