@@ -1,5 +1,5 @@
 All applications built using Baqla will look similar. Let's have a look at the very simple application that performs
-`y = a + b`. It demonstrates ideas Baqla employs to perform calculations. 
+`y = a + b`. It demonstrates ideas Baqla employs to perform calculations. This example has been oversimplified to be able to explain ideas in details. 
 ```java
 1.   Sum sum = new Sum("sum");
 2.   Graph<Integer> graph = GraphBuilder.<Integer>directedGraph("doc test")
@@ -20,7 +20,7 @@ All applications built using Baqla will look similar. Let's have a look at the v
 
 ```
 Let's look closely at the example above.
-+ _Lines 1-4_ show Registry generation. Using registry we build services we are going to work in our application. In more complex applications Registry with available services could be injected into an application.
++ _Lines 1-5_ Configuring of the application from existing set of tasks. Tasks could be loaded from any registry available at run time. 
 + _Lines 6-8_ show how registry generates Flow object out of the json configuration. At this stage we get Flow that could be used to calculate what has ben configured in the configuration file.
 + _Line 10_ shows Executor, an entity that joins together Log (the data side) and Flow (the software side) together to perform calculation. In our particular example we use sequential executor to perform calculation. Executor returns Future object to be able to inform calling thread when calculation finishes.
 + _Line 14_ is where calculation is being performed
