@@ -41,7 +41,7 @@ public interface Graph<V> {
 
 ```
 
-Graph links tasks in a hierarchical way denoting which Task's result serves as input for the upstream Task. A Task does not have any state and can be upgraded at any time along with the Graph whoch hold the business knowledge on what the application does.
+Graph links tasks in a hierarchical way denoting which Task's result serves as input for the upstream Task. A Task does not have any state and can be upgraded at any time. A Graph is a collection of tasks that forms the business knowledge on what the application does.
 
 If a Task can not run or fails with exception Executor stops progressing the calculation until all required data is available. It's always possible to mask the failing Task by manually inserting a value with the failing task id. This becomes important when dealing with issues in production until bugfixed version becomes available. 
 
