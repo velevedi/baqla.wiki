@@ -23,8 +23,8 @@ All applications built using Baqla will look similar. Let's have a look at the v
 ```
 Let's look closely at the example above.
 + _Lines 1-5_ Configuring of the application from existing set of tasks. Tasks could be loaded from any registry available at run time. Graph creation could be replaced with a factory that could convert external representation into Graph object.
-+ _Line 7_ Creating an instance of a Log object. In this case it is an implementation which ises List as a backing store.
-+ _Line 10_ shows Executor, an entity that joins together Log (the data side) and Flow (the software side) together to perform calculation. In our particular example we use sequential executor to perform calculation. Executor returns Future object to be able to inform calling thread when calculation finishes.
++ _Line 7_ Creating an instance of the Log object. In this example we have chosen an implementation which uses List as a backing store.
++ _Lines 9-12_ shows Executor, an entity that joins together Log (the data side) and Graph (the software side) together to perform calculation. In our particular example we use incremental executor to perform calculation. This executor does only one level (of the Graph supplied) of calculations at a time. This is why we have 2 invocations of _submit_ method.
 + _Line 14_ is where calculation is being performed
 + _Line 16_ shows how to get final tasks where results could be taken from
 + _Line 20_ shows how to extract results from the Log
