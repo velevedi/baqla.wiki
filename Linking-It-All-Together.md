@@ -25,9 +25,8 @@ Let's look closely at the example above.
 + _Lines 1-5_ Configuring of the application from existing set of tasks. Tasks could be loaded from any registry available at run time. Graph creation could be replaced with a factory that could convert external representation into Graph object.
 + _Line 7_ Creating an instance of the Log object. In this example we have chosen an implementation which uses List as a backing store.
 + _Lines 9-12_ shows Executor, an entity that joins together Log (the data side) and Graph (the software side) together to perform calculation. In our particular example we use incremental executor to perform calculation. This executor does only one level (of the Graph supplied) of calculations at a time. This is why we have 2 invocations of _submit_ method.
-+ _Line 14_ is where calculation is being performed
-+ _Line 16_ shows how to get final tasks where results could be taken from
-+ _Line 20_ shows how to extract results from the Log
++ _Line 14_ is where calculation results are being extracted from the Log object
++ _Lines 16-18_ checking results are correct
 
 What is the application then? The application is just a configuration file which tells how to calculate. Configuration could be deployed without stopping existing applications. Application configuration becomes deployable artefact which could be tracked over the time to see what has changed.
 
