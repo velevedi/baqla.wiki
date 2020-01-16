@@ -8,21 +8,22 @@ All applications built using Baqla will look similar. Let's have a look at the v
 5.                .build();
 6.
 7.   Log<Integer, Integer> log = new ListLog<>(new ArrayList<>());
-8.   Executor executor = = new IncrementalExecutor();
-9.
-10.  executor.submit(graph, log);
+8.
+9.   Executor executor = = new IncrementalExecutor();
+10.
 11.  executor.submit(graph, log);
-12.
-13.  List<Log.Entry<Integer, Integer>> result = GraphUtils.extractResults(graph, log);
-14.
-15.  assertThat(result.size(), is(1));
-16.  assertThat(result.get(0).source(), is("sum"));
-17.  assertThat(result.get(0).value(), is(8));
+12.  executor.submit(graph, log);
+13.
+14.  List<Log.Entry<Integer, Integer>> result = GraphUtils.extractResults(graph, log);
+15.
+16.  assertThat(result.size(), is(1));
+17.  assertThat(result.get(0).source(), is("sum"));
+18.  assertThat(result.get(0).value(), is(8));
 
 ```
 Let's look closely at the example above.
 + _Lines 1-5_ Configuring of the application from existing set of tasks. Tasks could be loaded from any registry available at run time. Graph creation could be replaced with a factory that could convert external representation into Graph object.
-+ _Line 6_ Creating an instance of a Log object. In this case it is an implementation which ises List as a backing store.
++ _Line 7_ Creating an instance of a Log object. In this case it is an implementation which ises List as a backing store.
 + _Line 10_ shows Executor, an entity that joins together Log (the data side) and Flow (the software side) together to perform calculation. In our particular example we use sequential executor to perform calculation. Executor returns Future object to be able to inform calling thread when calculation finishes.
 + _Line 14_ is where calculation is being performed
 + _Line 16_ shows how to get final tasks where results could be taken from
