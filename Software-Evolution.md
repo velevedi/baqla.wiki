@@ -15,7 +15,7 @@ public interface Task<V> {
     <I extends Comparable<? super I>> V callOn(Set<Log.Entry<I, V>> entries);
 }
 ```
-Each Task has an identifier that uniquely identifies it. Task invocation is performed by [Executor](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Executor.java) on a data extracted from the Log object.
+Each Task has an identifier that uniquely identifies it. Task invocation is performed by [Executor](https://github.com/velevedi/baqla/blob/master/baqla/src/main/java/com/velevedi/baqla/Executor.java) on the data extracted from the Log object.
 
 ```java
 public interface Executor {
