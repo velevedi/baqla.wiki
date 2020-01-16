@@ -8,15 +8,16 @@ All applications built using Baqla will look similar. Let's have a look at the v
 5.                .build();
 6.
 7.   Log<Integer, Integer> log = new ListLog<>(new ArrayList<>());
-8.
-9.   executor.submit(graph, log);
+8.   Executor executor = = new IncrementalExecutor();
+9.
 10.  executor.submit(graph, log);
-11.
-12.  List<Log.Entry<Integer, Integer>> result = GraphUtils.extractResults(graph, log);
-13.
-14.  assertThat(result.size(), is(1));
-15.  assertThat(result.get(0).source(), is("sum"));
-16.  assertThat(result.get(0).value(), is(8));
+11.  executor.submit(graph, log);
+12.
+13.  List<Log.Entry<Integer, Integer>> result = GraphUtils.extractResults(graph, log);
+14.
+15.  assertThat(result.size(), is(1));
+16.  assertThat(result.get(0).source(), is("sum"));
+17.  assertThat(result.get(0).value(), is(8));
 
 ```
 Let's look closely at the example above.
