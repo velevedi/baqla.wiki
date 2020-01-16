@@ -43,7 +43,7 @@ public interface Graph<V> {
 
 Graph links tasks in a hierarchical way denoting which Task's result serves as input for the upstream Task. A Task does not have any state and can be upgraded at any time. A Graph is a collection of tasks that forms the business knowledge on what the application does.
 
-If a Task can not run or fails with exception Executor stops progressing the calculation until all required data is available. It's always possible to mask the failing Task by manually inserting a value with the failing task id. This becomes important when dealing with issues in production until bugfixed version becomes available. 
+If a Task can not run or fails with exception, Executor stops progressing the calculation until all required data is available. It's always possible to mask the failing Task by manually inserting a value with the failing task id. This becomes important when dealing with issues in production until bugfixed version becomes available. 
 
 It is absolutely safe to stop calculation process at any time. There are no consequences. It is possible to restart calculation from the failing point. All required data has been stored in the Log object and storing new value in a Log becomes a save point for the calculation process
 
