@@ -45,7 +45,9 @@ Graph links tasks in a hierarchical way denoting which Task's result serves as i
 
 If a Task can not run or fails with exception, Executor stops progressing the calculation until all required data is available. It's always possible to mask the failing Task by manually inserting a value with the failing task id. This becomes important when dealing with issues in production until bugfixed version becomes available. 
 
-It is absolutely safe to stop calculation process at any time. There are no consequences. It is possible to restart calculation from the failing point. All required data has been stored in the Log object and storing new value in a Log becomes a save point for the calculation process
+It is absolutely safe to stop calculation process at any time. There are no consequences. It is possible to restart calculation from the failing point. 
+
+All required data has been stored in the Log object and storing a new value in a Log becomes a save point for the calculation process.
 
 ### Evolving software 
 Multiple versions of Graphs can coexist in the running application. The state is persisted in the Log and new versions of the Tasks can be deployed at any time making it easy to evolve software.
