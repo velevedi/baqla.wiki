@@ -28,17 +28,13 @@ Let's look closely at the example above.
 + _Line 14_ is where calculation results are being extracted from the Log object
 + _Lines 16-18_ checking results are correct
 
-What is the application then? The application is just a configuration file which tells how to calculate. Configuration could be deployed without stopping existing applications. Application configuration becomes deployable artefact which could be tracked over the time to see what has changed.
+What is the application then? The application is a configuration in the form of Graph which tells how to calculate. Configuration could be deployed without stopping existing applications. Application configuration becomes deployable artefact which could be tracked over the time to see what has changed. Multiple versions of Graph could run on a single Log.
 
-<p align="center">
-<img src="https://github.com/velevedi/baqla/wiki/images/linking1.jpg" align="center"/>
-</p>
-
-Services could developed and deployed at the time when they are ready. Registry holds references of services at run time.  Log stores data. Linking it all together produces a platform where the applications could be dynamically configured, deployed and run.
+Tasks could developed and deployed at the time when they are ready. Log stores data. Linking it all together produces a platform where the applications could be dynamically configured, deployed and run.
 
 ### Benefits
 + Simple and lightweight framework for anyone who needs dynamic services orchestration.
 + Any part, simply any, of the framework can be rewritten in a way that suits required task. Just implement an interface.
-+ Baqla is an integration platform that allows easy integration of existing software.
++ Baqla is a platform that allows easy integration of existing software.
 
 
