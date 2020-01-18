@@ -28,6 +28,8 @@ Let's look closely at the example above.
 + _Line 14_ is where calculation results are being extracted from the Log object
 + _Lines 16-18_ checking results are correct
 
+Looks very bulky for a simple `y = a + b` but this code has tasks initialization, persistence layer initialized, calcualtion performed and results extracted and verified. All applications will look similar even complex calculations will be different only with the Graph initialization.
+
 What is the application then? The application is a configuration in the form of Graph which tells how to calculate. Configuration could be deployed without stopping existing applications. Application configuration becomes deployable artefact which could be tracked over the time to see what has changed. Multiple versions of Graph could run on a single Log.
 
 Tasks could developed and deployed at the time when they are ready. Log stores data. Linking it all together produces a platform where the applications could be dynamically configured, deployed and run.
